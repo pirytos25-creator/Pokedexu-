@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex Video Player</title>
+    <!-- Google Fonts for Retro and Modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="bg-circle bg-circle-1"></div>
+        <div class="bg-circle bg-circle-2"></div>
+    </div>
+
+    <div class="pokedex-container">
+        <!-- POKEDEX DEVICE -->
+        <div class="pokedex" id="pokedex-device">
+            
+            <!-- LEFT PANEL -->
+            <div class="pokedex-left">
+                <!-- Top Lights / Camera Sensor -->
+                <div class="pokedex-top-lights">
+                    <div class="sensor-light-container">
+                        <div class="sensor-light-glass">
+                            <div class="sensor-light-lens" id="sensor-lens"></div>
+                        </div>
+                    </div>
+                    <div class="led-indicators">
+                        <div class="led led-red" id="led-red"></div>
+                        <div class="led led-yellow" id="led-yellow"></div>
+                        <div class="led led-green" id="led-green"></div>
+                    </div>
+                </div>
+
+                <!-- Diagonal Notch styling (Pokedex Hinge Line) -->
+                <div class="pokedex-notch-line"></div>
+
+                <!-- Main Screen Border -->
+                <div class="screen-border">
+                    <!-- Screen Header Indicators -->
+                    <div class="screen-header-dots">
+                        <div class="screen-dot red-dot"></div>
+                        <div class="screen-dot red-dot"></div>
+                    </div>
+                    
+                    <!-- Screen Content Container -->
+                    <div class="screen-container">
+                        <!-- CRT Scanline overlay -->
+                        <div class="scanlines" id="scanlines-overlay"></div>
+                        <!-- Screen Glare -->
+                        <div class="screen-glare"></div>
+                        
+                        <!-- Video Element -->
+                        <video id="pokedex-video" preload="auto">
+                            <source src="combined.mp4" type="video/mp4">
+                            Twoja przeglądarka nie obsługuje elementu wideo.
+                        </video>
+
+                        <!-- HUD overlay (Digital Retro Text) -->
+                        <div class="video-hud">
+                            <div class="hud-top">
+                                <span class="hud-clip-title" id="hud-clip-title">Klip 1</span>
+                                <span class="hud-status" id="hud-status">PAUSE</span>
+                            </div>
+                            <div class="hud-bottom">
+                                <span class="hud-clip-time" id="hud-clip-time">00:00 / 00:10</span>
+                                <span class="hud-total-time" id="hud-total-time">00:00 / 02:10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screen Footer Controls (Under-screen details) -->
+                    <div class="screen-footer">
+                        <div class="power-led" id="power-led"></div>
+                        <div class="speakers">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Physical Controls Row -->
+                <div class="left-controls">
+                    <!-- Big Round Button (Play/Pause toggle) -->
+                    <button class="big-black-btn" id="play-pause-btn" title="Odtwórz / Pauza">
+                        <div class="btn-inner"></div>
+                    </button>
+                    
+                    <!-- Rectangular Long Buttons -->
+                    <div class="pokedex-rect-btns">
+                        <button class="rect-btn rect-blue" id="scanline-toggle-btn" title="Przełącz Linie Skanowania">
+                            <span class="btn-text">CRT</span>
+                        </button>
+                        <button class="rect-btn rect-yellow" id="mute-btn" title="Wycisz / Wyłącz wyciszenie">
+                            <span class="btn-text" id="mute-text">VOL</span>
+                        </button>
+                    </div>
+                    
+                    <!-- D-Pad (Volume and Seek) -->
+                    <div class="dpad">
+                        <div class="dpad-center"></div>
+                        <button class="dpad-btn dpad-up" id="vol-up-btn" title="Głośność +">
+                            <svg viewBox="0 0 24 24"><path d="M7 14l5-5 5 5z"/></svg>
+                        </button>
+                        <button class="dpad-btn dpad-right" id="seek-forward-btn" title="Do przodu 10s">
+                            <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5z"/></svg>
+                        </button>
+                        <button class="dpad-btn dpad-down" id="vol-down-btn" title="Głośność -">
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </button>
+                        <button class="dpad-btn dpad-left" id="seek-back-btn" title="Do tyłu 10s">
+                            <svg viewBox="0 0 24 24"><path d="M14 7l-5 5 5 5z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bottom-sound-grille"></div>
+            </div>
+
+            <!-- HINGE JOINING LEFT AND RIGHT -->
+            <div class="pokedex-hinge">
+                <div class="hinge-segment hinge-top"></div>
+                <div class="hinge-segment hinge-middle-1"></div>
+                <div class="hinge-segment hinge-middle-2"></div>
+                <div class="hinge-segment hinge-bottom"></div>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="pokedex-right">
+                <!-- Info Display (Pokedex database screen) -->
+                <div class="right-screen-border">
+                    <div class="right-screen">
+                        <div class="pokedex-db-title">INFORMACJE O WIDEO</div>
+                        <div class="pokedex-db-content">
+                            <p><strong>NAZWA:</strong> Klip Kompilacyjny</p>
+                            <p><strong>SEKCJA:</strong> <span id="info-current-clip">Klip 1</span></p>
+                            <p><strong>CZAS KLIPU:</strong> <span id="info-clip-duration">10.0s</span></p>
+                            <p><strong>POSTĘP:</strong> <span id="info-clip-progress">0.0s</span></p>
+                            <p class="db-description" id="db-description">
+                                Połączono 13 klipów wideo w kolejności numerycznej. Kliknij na listę poniżej, aby natychmiast przeskoczyć do wybranego segmentu wideo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Chapter Selector (Keyboard/Grid area) -->
+                <div class="chapter-selector-container">
+                    <div class="chapter-header">WYBIERZ ROZDZIAŁ:</div>
+                    <div class="chapters-grid" id="chapters-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Extra controls at the bottom of Right Panel -->
+                <div class="right-footer-controls">
+                    <div class="pokedex-mini-keyboard">
+                        <div class="key-indicator" id="speed-indicator">PREDKOŚĆ: 1.0x</div>
+                        <div class="speed-buttons">
+                            <button class="speed-btn" data-speed="0.5">0.5x</button>
+                            <button class="speed-btn active" data-speed="1">1.0x</button>
+                            <button class="speed-btn" data-speed="1.5">1.5x</button>
+                            <button class="speed-btn" data-speed="2">2.0x</button>
+                        </div>
+                    </div>
+                    
+                    <div class="decorations-right">
+                        <div class="black-bar-decor"></div>
+                        <div class="yellow-circle-decor"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Pokedex Sound Effects (Optional but cool, can be loaded or generated) -->
+    <script src="index.js"></script>
+</body>
+</html>
